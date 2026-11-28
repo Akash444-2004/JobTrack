@@ -229,9 +229,4 @@ That gives you PostgreSQL on `5432`, the API on `8080`, and the built frontend o
 - **Frontend:** set `VITE_API_BASE_URL` to the deployed API URL, run `npm run build`, and serve `dist` on Vercel or Netlify. The included `vercel.json` handles React Router routes.
 - **Database:** any managed PostgreSQL works. The schema is created on first start.
 
-## Known limitations
 
-- The JWT is kept in `localStorage`, so an XSS bug would expose it. HttpOnly cookies with CSRF protection would be the next step.
-- Rate-limit counters are held in memory, so they apply per API instance.
-- Schema changes use Hibernate `ddl-auto=update` rather than versioned migrations.
-- No email verification or password reset.
